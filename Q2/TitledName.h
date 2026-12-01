@@ -2,21 +2,23 @@
 #define NAME_H
 #include <iostream>
 using namespace std;
-class Name 
+class Name
 {
+protected:
     char* FirstName{};
     char MiddleName{};
     char* LastName{};
-    public:
+public:
     Name();
     Name(const char*, char, const char*);
     Name(const Name&);
-    void print(){
-        cout<<FirstName<<" "<<MiddleName<<" "<<LastName;
+    void print()
+    {
+        cout << FirstName << " "
+             << MiddleName << " "
+             << LastName;
     }
-    Name(const char*, const char, const char*);
-    Name operator=(const Name&);
-    ~Name();
+    Name& operator=(const Name&);
 };
 ostream& operator<<(ostream&, const Name&);
 #endif
