@@ -1,22 +1,25 @@
+
 #ifndef NAME_H
 #define NAME_H
 #include <iostream>
 using namespace std;
-class Name 
+class Name
 {
     char* FirstName{};
     char MiddleName{};
     char* LastName{};
-    public:
+public:
     Name();
     Name(const char*, char, const char*);
     Name(const Name&);
-    void print(){
-        cout<<FirstName<<" "<<MiddleName<<" "<<LastName;
+    void print()
+    {
+        cout << FirstName << " "
+             << MiddleName << " "
+             << LastName;
     }
-    Name(const char*, char, const char*);
-    Name operator=(const Name&);
+    Name& operator=(const Name&);
     ~Name();
 };
-ostream& operator<<(ostream&, const Name&);
+ ostream& operator<<(ostream&, const Name&);
 #endif
