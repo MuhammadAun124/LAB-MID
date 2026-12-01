@@ -12,9 +12,9 @@ class Name
     Name(const char*, char, const char*);
     Name(const Name&);
     void print(){
-        
+        cout<<FirstName<<" "<<MiddleName<<" "<<LastName;
     }
-    Name(const char*, const char, const char*);
+    Name(const char*, char, const char*);
     Name operator=(const Name&);
     ~Name();
 };
