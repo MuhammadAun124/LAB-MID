@@ -1,6 +1,6 @@
 #include"prob2.h"
 using namespace std;
-NameTitled::NameTitled(const char* title, const char* first, char middle, const char* last) {
+TitledName::TitledName(const char* title, const char* first, char middle, const char* last) {
     int i = 0;
     while (Title[i] != '\0') {
         i++;
@@ -19,7 +19,7 @@ NameTitled::NameTitled(const char* title, const char* first, char middle, const 
         LastName[j] = last[j];
     }
 }
-NameTitled::NameTitled(const NameTitled& other) {
+TitledName::TitledName(const TitledName& other) {
     int i = 0;
     while (other.Title[i] != '\0') {
         i++;
