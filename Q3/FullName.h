@@ -1,13 +1,25 @@
-#include "prob3"
+#ifndef FULLNAME_H
+#define FULLNAME_H
+#include <iostream>
 using namespace std;
-int main()
+class FullName
 {
-    FullName name1{"Mr.", "Certified", 'F', "Programmer", "Khagga"};
-    FullName name2{name1};
-    name2.setHonour("Chaudhary");
-    name1.print();
-    cout<<endl;
-    name2.print();
-    cout<<endl;
-    return 0;
-}
+    char* Title{};
+    char* FirstName{};
+    char MiddleName{};
+    char* MiddleLast{}
+    char* LastName{};
+    public:
+    FullName();
+    FullName(const char*, const char*, char, const char*, const char*);
+    FullName(const FullName&);
+    
+    void print(){
+        cout<<Title<<" "<<FirstName<<" "<<MiddleName<<" "<<MiddleLast<<" "<<LastName;
+    }
+
+    ~Name();
+
+};
+ostream& operator<<(ostream&, const FullName&);
+#endif
