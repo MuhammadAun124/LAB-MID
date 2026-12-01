@@ -19,7 +19,12 @@ Name::Name(const char* first, char middle, const char* last) {
         LastName[j] = last[j];
     }
 }
-    Name::Name(const Name& other) {
+Name Name::operator=(const Name &)
+{
+    return Name();
+}
+Name::Name(const Name &other)
+{
     int i = 0;
     while (other.FirstName[i] != '\0') {
         i++;
