@@ -1,57 +1,40 @@
-#include"prob2.h"
+#include "prob2.h"
 using namespace std;
-TitledName::TitledName(const char* title, const char* first, char middle, const char* last) {
+// Parameterized constructor
+TitledName::TitledName(const char* title, const char* first,
+                       char middle, const char* last)
+    : Name(first, middle, last)
+{
     int i = 0;
-    while (Title[i] != '\0') {
+    while (title[i] != '\0')
         i++;
-    }
-    FirstName = new char[i + 1];
-    for (int j = 0; j <= i; j++) {
-        FirstName[j] = first[j];
-    }
-    MiddleName = middle;
-    i = 0;
-    while (last[i] != '\0') {
-        i++;
-    }
-    LastName = new char[i + 1];
-    for (int j = 0; j <= i; j++) {
-        LastName[j] = last[j];
-    }
+    Title = new char[i + 1];
+    for (int j = 0; j <= i; j++)
+        Title[j] = title[j];
 }
-TitledName::TitledName(const TitledName& other) {
+TitledName::TitledName(const TitledName& other)
+    : Name(other)
+{
     int i = 0;
-    while (other.Title[i] != '\0') {
+    while (other.Title[i] != '\0')
         i++;
-    }
-    FirstName = new char[i + 1];
-    for (int j = 0; j <= i; j++) {
-        FirstName[j] = other.FirstName[j];
-    }
-    MiddleName = other.MiddleName;
-    i = 0;
-    while (other.LastName[i] != '\0') {
-        i++;
-    }
-    LastName = new char[i + 1];
-    for (int j = 0; j <= i; j++) {
-        LastName[j] = other.LastName[j];
-    }
+    Title = new char[i + 1];
+    for (int j = 0; j <= i; j++)
+        Title[j] = other.Title[j];
 }
-
-
-
-
-
-Name::~Name() {
+void TitledName::setTitle(const char* title)
+{
     delete[] Title;
-    delete[] FirstName;
-    delete[] LastName;
+    int i = 0;
+    while (title[i] != '\0')
+        i++;
+
+    Title = new char[i + 1];
+    for (int j = 0; j <= i; j++)
+        Title[j] = title[j];
 }
-ostream& operator<<(ostream& out, const Name& n) {
-    out <<n.Title<< " "
-        << n.FirstName << " "
-        << n.MiddleName << "F"
-        << n.LastName;
-    return out;
+
+TitledName::~TitledName()
+{
+    delete[] Title;
 }
