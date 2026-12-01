@@ -10,3 +10,11 @@ int main(){
     }
     return 0;// Return 0 to indicate successful execution
 }
+/*
+for first itration i=0
+Certified F Programmer
+for second itration i=1
+Mr. Certified F Programmer
+for third itration i=2
+Mr. Certified F Programmer Failed
+*/
